@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224312-C720-EncisoIntegerEigenspaceExhaustion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 2$ with $N\\ne 3,4$ and let $n=2M+1$ be a positive integer, where $M$ is the spin. In the chain (5), each nonzero vector $v$ at an integer energy $E$, so that $Hv=Ev$, is of the form $v=\\phi_k(s)$ from (42), with $k=E\\in\\{0,1,2,3\\}$ and $s$ an allowed spin vector for that family.",
+          "title": "Enciso–Finkel–González-López–Rodríguez Conjecture 3 on integer-energy eigenspaces of a nearest-neighbor spin chain",
+          "value": "An affirmative answer would identify each integer-energy eigenspace with the image of an explicit linear map. This would determine which vectors the freezing construction accounts for at those energies."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 2$、$N\\ne 3,4$，并设 $n=2M+1$ 为正整数，其中 $M$ 是自旋。对于式 (5) 的自旋链，任取整数能量 $E$ 及满足 $Hv=Ev$ 的非零向量 $v$，则 $v$ 都能表示为式 (42) 的 $v=\\phi_k(s)$，其中 $k=E\\in\\{0,1,2,3\\}$，且自旋向量 $s$ 满足相应一族的条件。",
+          "title": "Enciso–Finkel–González-López–Rodríguez 猜想 3：最近邻自旋链的整数能量本征空间完备性",
+          "value": "若猜想成立，每个整数能量的本征空间都等于显式线性映射的像，从而能确定冻结构造在这些能量上给出的全部本征向量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Enciso",
+          "F. Finkel",
+          "A. González-López",
+          "M. A. Rodríguez"
+        ],
+        "locator": "§3.1 (Example), conjecture 3 after Table 4, printed p. 24. Definitions in (5), (6), (35)–(37), and (42).",
+        "path": "README.md",
+        "prior_credit": "Enciso, Finkel, González-López, and Rodríguez construct the four eigenstate families in (42) and identify the whole zero-energy eigenspace with the totally symmetric states (p. 16). They report exhaustion in the studies of N=5, M=1 and N=6, M=3/2 (p. 23) and numerical support in further finite dimensions (p. 25). The general exhaustion direction is conjecture 3.",
+        "revision": "72633aebb8f049f90b20e3566bd62b726330cc30",
+        "sha256": "ae72c23d4f49861c043e75f9a3903e46d1fdd1b9f272c65e6c9bb58b9f0faa9e"
+      },
+      "state": "preparing",
+      "target_digest": "683ed083c20e9a03705392ad732678827f69ced4f894af014da9c3475e0f2977"
+    }
+  }
 }
