@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Section 2 includes N = 2, p. 5 excludes N = 3,4, and the spin space is one-dimensional when n = 1.",
+      "clause": "length-and-spin",
+      "conclusion": "The same conclusion is required uniformly in N and n.",
+      "definitions": "The n spin labels from -M to M are relabeled by Fin n.",
+      "dependencies": "Page 12 gives N ≥ 2, p. 5 footnote 1 excludes N = 3 and N = 4, and p. 14 gives the n spin labels through M = (n − 1)/2.",
+      "hypotheses": "The bounds and the short-length exclusions are explicit. NeZero N follows from 2 ≤ N.",
+      "nonvacuity": "The two-site chain is explicit and Section 2 establishes ordered sites for general lengths.",
+      "quantifiers": "All lengths and local dimensions in the stated domain are universal.",
+      "scope_and_credit": "The domain follows the 2007 preprint and its explanation of the exceptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 both reciprocal terms in (6) have the same neighbor and both are retained.",
+      "clause": "ordered-cyclic-sites",
+      "conclusion": "The Hamiltonian uses the same tuple as the hypotheses.",
+      "definitions": "Fin N addition and subtraction by one implement the cyclic successor and predecessor.",
+      "dependencies": "Equations (6), (9), (10) and the proof in Section 2.",
+      "hypotheses": "Strict order and N ≥ 2 make the neighbor differences nonzero.",
+      "nonvacuity": "Equation (6) holds at the unique maximum in the ordered chamber.",
+      "quantifiers": "Every admissible site tuple is tested, and the equations hold at each site.",
+      "scope_and_credit": "The scalar uniqueness and last-site theorems concern these sites.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last-first edge and both terms for N = 2 are included.",
+      "clause": "spin-space-and-hamiltonian",
+      "conclusion": "The squared real gap is inverted, included into ℂ, and multiplies each exchange term as in (5).",
+      "definitions": "An amplitude function on Fin N → Fin n is the tensor-product basis expansion. w ∘ σ reads the preimage coefficient for the action moving site i to σ i.",
+      "dependencies": "Equations (5) and (35) and the description of Σ on p. 14.",
+      "hypotheses": "The exchange term contains the identity and that same local transposition with a minus sign.",
+      "nonvacuity": "At any n ≥ 1 the constant configuration with all spins equal gives a nonzero invariant basis vector.",
+      "quantifiers": "The sum covers all cyclic sites and the operator acts on every configuration coefficient.",
+      "scope_and_credit": "This is the chain introduced by the four authors, with its ordered cyclic sites.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "E = 0 is included. A nonzero eigenvector at an integer outside 0 through 3 would disprove the proposition.",
+      "clause": "integer-eigenstate-and-image",
+      "conclusion": "The target requires equality of vectors to the image at the same energy, including every vector in a degenerate eigenspace.",
+      "definitions": "The integer scalar acts through ℤ → ℂ and Fin 4 indexes the four constructed energies.",
+      "dependencies": "Conjecture 3, p. 24, and equations (42a)–(42d).",
+      "hypotheses": "The hypothesis v ≠ 0 matches the eigenvector convention.",
+      "nonvacuity": "Page 16 proves the complete zero-energy case and p. 23 gives examples of positive-energy states.",
+      "quantifiers": "All integer E and all nonzero eigenvectors v are universal. The family and seed are existential for each v.",
+      "scope_and_credit": "The authors give the reverse inclusion for generated nonzero states. Their numerical checks support the asserted exhaustion direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2, φ₁ is the negative of the antisymmetric projection and φ₀ is the symmetric projection.",
+      "clause": "four-symmetrized-families",
+      "conclusion": "The weights reproduce Φ⁽⁰⁾, Φ⁽¹⁾, Φ⁽²⁾ + (N−1) times the pair term, and the cubic antisymmetric term plus 2Φ⁽¹⁾.",
+      "definitions": "The 1/N! normalization is in EncisoChain.symmetrize. The x,y weights use ξ at σ(0), σ(1), coupled to the same σ action on spin states.",
+      "dependencies": "Equations (36)–(37) define the component polynomial averages, and (42a)–(42d) give their four linear combinations evaluated at ξ.",
+      "hypotheses": "N ≥ 2 makes 0 and 1 distinct and k : Fin 4 makes the final case exactly k = 3.",
+      "nonvacuity": "On a symmetric vector φ₀ is the identity, as required by the E = 0 result.",
+      "quantifiers": "For each seed the same simultaneous average runs over all site permutations.",
+      "scope_and_credit": "Equations (49)–(51) record optional seed reductions that preserve the images.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The wrap-around pair is included and the N = 2 coefficient occurs twice as in the cyclic sum.",
+      "clause": "sigma-prime",
+      "conclusion": "This predicate is the paper’s Σ′ and enters the conclusion for k = 2.",
+      "definitions": "pairCoefficient averages exactly the two assignments of σ(0), σ(1) producing the unordered monomial x_i x_j.",
+      "dependencies": "Equation (35) defines the invariant adjacent-pair sum, and the p. 15 paragraph after (42) imposes it on the energy-two seed.",
+      "hypotheses": "At each adjacent pair i and i+1 differ. The symmetry condition applies to the sum of coefficients.",
+      "nonvacuity": "A totally symmetric seed belongs to Σ′, although its φ₂ vanishes at the sites.",
+      "quantifiers": "Every adjacent pair enters the sum, and the sum is fixed by every site permutation.",
+      "scope_and_credit": "The authors introduce this subspace to construct energy-two states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the paper shows the energy-three image vanishes. A vanishing image is compatible with the conjecture.",
+      "clause": "seed-restrictions",
+      "conclusion": "The admissible seed produces v itself. Each family is linear on its allowed seed subspace.",
+      "definitions": "The transposition of zero-based sites 0 and 1 is the paper’s S₁₂.",
+      "dependencies": "Paragraph after (42) on p. 15 and equations (49)–(51) on p. 18.",
+      "hypotheses": "There is no added seed restriction for k = 0 or k = 1. For k = 2 both Σ′ and symmetry are required. For k = 3 antisymmetry is required.",
+      "nonvacuity": "A nonzero image forces a corresponding witness without any extra nonzero-seed axiom.",
+      "quantifiers": "The conditions apply to the selected seed at the matching family index.",
+      "scope_and_credit": "The source proves the construction with these restrictions and leaves general exhaustion open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "458948b0c5a371c1bb17cca8b3d1bf7dae8d6a4c8e60dad16ca41eedbd9ce2c3",
+  "repository": "lean4human/L4H-20261208-224312-C720-EncisoIntegerEigenspaceExhaustion",
+  "reviewer_operation": "site-review-GZqU-w9PoOscbCxJv38bhxwDNIa35a3HJg-EOeadzBc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 §3.1 after Table 4 asserts exhaustion of all integer-energy eigenvectors by (42). The Lean implication encodes this direction on the ordered cyclic chain for the full admitted length and spin ranges. It preserves complex spin amplitudes, every integer energy, exact equality to a corresponding family image, and the p. 15 seed conditions. The reverse inclusion follows from the paper’s construction, and the full E = 0 case is established on p. 16. The p. 25 computations support the conjecture in finite dimensions. The adjacent dimension and spectrum conjectures do not supply a general exhaustion proof.",
+  "source_digest": "ae72c23d4f49861c043e75f9a3903e46d1fdd1b9f272c65e6c9bb58b9f0faa9e",
+  "target_id": "proposition"
+}

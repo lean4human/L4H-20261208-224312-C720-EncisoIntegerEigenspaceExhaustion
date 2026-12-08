@@ -24,6 +24,30 @@
           "value": "若猜想成立，每个整数能量的本征空间都等于显式线性映射的像，从而能确定冻结构造在这些能量上给出的全部本征向量。"
         }
       },
+      "review": {
+        "boundary_cases": "At N = 2 the equations give sites (-1,1). Both cyclic summands act on the same pair, so H = (I-S₁₂)/2 and only E = 0 or E = 1 occurs for a nonzero vector. The two eigenspaces are given by φ₀ and φ₁. At n = 1, H = 0 and φ₀ is the identity. Page 5 footnote 1 excludes N = 3 and N = 4.",
+        "correspondence": {
+          "conclusion": "For every such v there is an allowed seed s and k in {0,1,2,3} with E = k and v = φ_k(s).",
+          "correspondence": "Zero-based Fin N indices preserve the periodic order. A spin vector is its complex amplitude function on the tensor-product basis. A site permutation σ moves a basis configuration from u to u ∘ σ⁻¹, so its coefficient at w is the old coefficient at w ∘ σ. The same σ sends weight indices 1 and 2 to the corresponding sites.",
+          "definitions": "Equations (5), (6), (10), (35)–(37) and (42) define the chain, sites, spin space, simultaneous symmetrizer, pair condition and four maps.",
+          "hypotheses": "The chain is cyclic on strictly increasing solutions of (6), with N ≥ 2, N ≠ 3,4 by p. 5 footnote 1, and n = 2M+1 a positive integer. The spin vector is nonzero and has integer energy E.",
+          "reviewer": "site-review-GZqU-w9PoOscbCxJv38bhxwDNIa35a3HJg-EOeadzBc",
+          "scope": "Conjecture 1 gives dimensions of the generated images by spin content. Conjecture 2 concerns integer spectrum values and level order. Conjecture 3 specifies the vectors in the eigenspaces. Formula (64) uses conjectures 1 and 3 together.",
+          "source_statement": "arXiv:0704.3046v1, §3.1 (Example), conjecture 3 after Table 4, printed and PDF p. 24: The only eigenstates with integer energy are those of the form (42). https://arxiv.org/pdf/0704.3046v1#page=24"
+        },
+        "dependencies": "The frozen Lean target compiled with Lean v4.35.0 against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The paper gives the image-to-eigenvector implication and the zero-energy converse. The fixed TrureTuring site results address scalar site questions.",
+        "domains": "Natural length and positive local dimension, real sites, complex spin amplitudes, integer E and a four-element family index.",
+        "evidence": {
+          "audit_sha256": "cef12fe3302b7ee7ed3cad2286e310c8e66002be20f979f7fcbdafc4ad63b0c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "458948b0c5a371c1bb17cca8b3d1bf7dae8d6a4c8e60dad16ca41eedbd9ce2c3"
+        },
+        "nonvacuity": "Section 2 proves existence and uniqueness of the ordered solution through the Gaussian-weight maximizer. A nonzero totally symmetric spin vector gives E = 0 for each admitted N and n.",
+        "preparer": "site-publication-72633aebb8f049f90b20e3566bd62b726330cc30",
+        "reviewer": "site-review-GZqU-w9PoOscbCxJv38bhxwDNIa35a3HJg-EOeadzBc",
+        "source_sha256": "ae72c23d4f49861c043e75f9a3903e46d1fdd1b9f272c65e6c9bb58b9f0faa9e",
+        "target_digest": "683ed083c20e9a03705392ad732678827f69ced4f894af014da9c3475e0f2977"
+      },
       "source": {
         "authors": [
           "A. Enciso",
@@ -37,7 +61,7 @@
         "revision": "72633aebb8f049f90b20e3566bd62b726330cc30",
         "sha256": "ae72c23d4f49861c043e75f9a3903e46d1fdd1b9f272c65e6c9bb58b9f0faa9e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "683ed083c20e9a03705392ad732678827f69ced4f894af014da9c3475e0f2977"
     }
   }
