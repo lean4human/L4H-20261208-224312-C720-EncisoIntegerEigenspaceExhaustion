@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 2$ with $N\\ne 3,4$ and let $n=2M+1$ be a positive integer, where $M$ is the spin.",
+      "id": "length-and-spin",
+      "lean_fragment": "∀ (N n : ℕ) [NeZero N], 2 ≤ N → N ≠ 3 → N ≠ 4 → 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real sites satisfy $\\xi_1<\\dots<\\xi_N$ and the cyclic equations",
+      "id": "ordered-cyclic-sites",
+      "lean_fragment": "StrictMono ξ ∧ ∀ i : Fin N,\n    ξ i = (ξ i - ξ (i - 1))⁻¹ + (ξ i - ξ (i + 1))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here indices are cyclic, $S_{ij}$ exchanges the spins at sites $i,j$, and $s,v$ belong to $\\Sigma=(\\mathbb C^n)^{\\otimes N}$.",
+      "id": "spin-space-and-hamiltonian",
+      "lean_fragment": "Complex.ofReal (((ξ i - ξ (i + 1)) ^ 2)⁻¹) *\n      (v w - EncisoChain.permute (Equiv.swap i (i + 1)) v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each nonzero vector $v$ at an integer energy $E$, so that $Hv=Ev$, is of the form $v=\\phi_k(s)$ from (42)",
+      "id": "integer-eigenstate-and-image",
+      "lean_fragment": "EncisoChain.hamiltonian ξ v = (e : ℂ) • v →\n        ∃ (k : Fin 4) (s : EncisoChain.SpinState N n),\n          e = (k.val : ℤ) ∧\n          EncisoChain.phi ξ k s = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $P_0(x,y)=1$, $P_1(x,y)=x$, $P_2(x,y)=x^2+(N-1)xy$ and $P_3(x,y)=xy(x-y)+2x$.",
+      "id": "four-symmetrized-families",
+      "lean_fragment": "| 0 => 1\n      | 1 => x\n      | 2 => x ^ 2 + ((N : ℝ) - 1) * x * y\n      | _ => x * y * (x - y) + 2 * x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Membership in $\\Sigma'$ means that $\\sum_i C_{i,i+1}(s)$ is invariant under every site permutation.",
+      "id": "sigma-prime",
+      "lean_fragment": "let t := ∑ i : Fin N, EncisoChain.pairCoefficient i (i + 1) s\n  ∀ σ : Equiv.Perm (Fin N), EncisoChain.permute σ t = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k=2$, it must satisfy $S_{12}s=s$ and belong to $\\Sigma'$.",
+      "id": "seed-restrictions",
+      "lean_fragment": "(k = 2 → EncisoChain.inSigmaPrime s ∧\n            EncisoChain.permute (Equiv.swap (0 : Fin N) 1) s = s) ∧\n          (k = 3 → EncisoChain.permute (Equiv.swap (0 : Fin N) 1) s = -s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72633aebb8f049f90b20e3566bd62b726330cc30",
+  "reading": {
+    "en": {
+      "contribution": "The target requires every nonzero integer-energy eigenvector to belong to the corresponding image of (42), with the original restrictions on the spin seed.",
+      "credit": "Alberto Enciso, Federico Finkel, Artemio González-López and Miguel A. Rodríguez posed conjecture 3 and constructed (42) in arXiv:0704.3046v1 on 23 April 2007. They characterize the zero-energy eigenspace on p. 16 and give finite numerical evidence on pp. 23–25.",
+      "motivation": "The freezing construction gives explicit states at integer energies. Conjecture 3 asks whether those states exhaust every integer-energy eigenspace of the cyclic nearest-neighbor chain.",
+      "statement": "Let $N\\ge 2$ with $N\\ne 3,4$ and let $n=2M+1$ be a positive integer, where $M$ is the spin. In the chain (5), each nonzero vector $v$ at an integer energy $E$, so that $Hv=Ev$, is of the form $v=\\phi_k(s)$ from (42), with $k=E\\in\\{0,1,2,3\\}$ and $s$ an allowed spin vector for that family.",
+      "title": "Enciso–Finkel–González-López–Rodríguez Conjecture 3 on integer-energy eigenspaces of a nearest-neighbor spin chain"
+    },
+    "zh": {
+      "contribution": "冻结命题要求任意整数能量的非零本征向量都属于式 (42) 对应映射的像，种子向量遵守原文条件。",
+      "credit": "Alberto Enciso、Federico Finkel、Artemio González-López 和 Miguel A. Rodríguez 于 2007 年 4 月 23 日在 arXiv:0704.3046v1 提出猜想 3 并构造式 (42)。第 16 页刻画了零能量本征空间，第 23 至 25 页给出有限规模的数值证据。",
+      "motivation": "冻结构造给出显式的整数能量本征态。猜想 3 问这些态是否穷尽周期最近邻链的每个整数能量本征空间。",
+      "statement": "设 $N\\ge 2$、$N\\ne 3,4$，并设 $n=2M+1$ 为正整数，其中 $M$ 是自旋。对于式 (5) 的自旋链，任取整数能量 $E$ 及满足 $Hv=Ev$ 的非零向量 $v$，则 $v$ 都能表示为式 (42) 的 $v=\\phi_k(s)$，其中 $k=E\\in\\{0,1,2,3\\}$，且自旋向量 $s$ 满足相应一族的条件。",
+      "title": "Enciso–Finkel–González-López–Rodríguez 猜想 3：最近邻自旋链的整数能量本征空间完备性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224312-C720-EncisoIntegerEigenspaceExhaustion",
+  "review_scope": {
+    "boundary_cases": "At N = 2 the equations give sites (-1,1). Both cyclic summands act on the same pair, so H = (I-S₁₂)/2 and only E = 0 or E = 1 occurs for a nonzero vector. The two eigenspaces are given by φ₀ and φ₁. At n = 1, H = 0 and φ₀ is the identity. Page 5 footnote 1 excludes N = 3 and N = 4.",
+    "correspondence": {
+      "conclusion": "For every such v there is an allowed seed s and k in {0,1,2,3} with E = k and v = φ_k(s).",
+      "correspondence": "Zero-based Fin N indices preserve the periodic order. A spin vector is its complex amplitude function on the tensor-product basis. A site permutation σ moves a basis configuration from u to u ∘ σ⁻¹, so its coefficient at w is the old coefficient at w ∘ σ. The same σ sends weight indices 1 and 2 to the corresponding sites.",
+      "definitions": "Equations (5), (6), (10), (35)–(37) and (42) define the chain, sites, spin space, simultaneous symmetrizer, pair condition and four maps.",
+      "hypotheses": "The chain is cyclic on strictly increasing solutions of (6), with N ≥ 2, N ≠ 3,4 by p. 5 footnote 1, and n = 2M+1 a positive integer. The spin vector is nonzero and has integer energy E.",
+      "reviewer": "site-review-GZqU-w9PoOscbCxJv38bhxwDNIa35a3HJg-EOeadzBc",
+      "scope": "Conjecture 1 gives dimensions of the generated images by spin content. Conjecture 2 concerns integer spectrum values and level order. Conjecture 3 specifies the vectors in the eigenspaces. Formula (64) uses conjectures 1 and 3 together.",
+      "source_statement": "arXiv:0704.3046v1, §3.1 (Example), conjecture 3 after Table 4, printed and PDF p. 24: The only eigenstates with integer energy are those of the form (42). https://arxiv.org/pdf/0704.3046v1#page=24"
+    },
+    "dependencies": "The frozen Lean target compiled with Lean v4.35.0 against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The paper gives the image-to-eigenvector implication and the zero-energy converse. The fixed TrureTuring site results address scalar site questions.",
+    "domains": "Natural length and positive local dimension, real sites, complex spin amplitudes, integer E and a four-element family index.",
+    "nonvacuity": "Section 2 proves existence and uniqueness of the ordered solution through the Gaussian-weight maximizer. A nonzero totally symmetric spin vector gives E = 0 for each admitted N and n.",
+    "preparer": "site-publication-72633aebb8f049f90b20e3566bd62b726330cc30",
+    "reviewer": "site-review-GZqU-w9PoOscbCxJv38bhxwDNIa35a3HJg-EOeadzBc",
+    "source_sha256": "ae72c23d4f49861c043e75f9a3903e46d1fdd1b9f272c65e6c9bb58b9f0faa9e",
+    "target_digest": "683ed083c20e9a03705392ad732678827f69ced4f894af014da9c3475e0f2977"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Enciso",
+      "F. Finkel",
+      "A. González-López",
+      "M. A. Rodríguez"
+    ],
+    "locator": "§3.1 (Example), conjecture 3 after Table 4, printed p. 24. Definitions in (5), (6), (35)–(37), and (42).",
+    "path": "README.md",
+    "prior_credit": "Enciso, Finkel, González-López, and Rodríguez construct the four eigenstate families in (42) and identify the whole zero-energy eigenspace with the totally symmetric states (p. 16). They report exhaustion in the studies of N=5, M=1 and N=6, M=3/2 (p. 23) and numerical support in further finite dimensions (p. 25). The general exhaustion direction is conjecture 3.",
+    "revision": "72633aebb8f049f90b20e3566bd62b726330cc30",
+    "sha256": "ae72c23d4f49861c043e75f9a3903e46d1fdd1b9f272c65e6c9bb58b9f0faa9e"
+  },
+  "source_digest": "ae72c23d4f49861c043e75f9a3903e46d1fdd1b9f272c65e6c9bb58b9f0faa9e",
+  "sources": {
+    "README.md": {
+      "sha256": "ae72c23d4f49861c043e75f9a3903e46d1fdd1b9f272c65e6c9bb58b9f0faa9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Basic.Complex.Basic\nimport Mathlib.Data.Fintype.Perm\n\nopen scoped BigOperators\n\n/-- Spin vectors in the tensor-product basis indexed by spin configurations. -/\nabbrev EncisoChain.SpinState (N n : ℕ) := (Fin N → Fin n) → ℂ\n\n/-- The increasing sites of the cyclic chain, as in equations (6) and (10). -/\ndef EncisoChain.Sites {N : ℕ} [NeZero N] (ξ : Fin N → ℝ) : Prop :=\n  StrictMono ξ ∧ ∀ i : Fin N,\n    ξ i = (ξ i - ξ (i - 1))⁻¹ + (ξ i - ξ (i + 1))⁻¹\n\n/-- Move the spin of site `i` to site `σ i`. -/\ndef EncisoChain.permute {N n : ℕ} (σ : Equiv.Perm (Fin N))\n    (s : EncisoChain.SpinState N n) : EncisoChain.SpinState N n :=\n  fun w => s (w ∘ σ)\n\n/-- The Hamiltonian of equation (5), acting on spin amplitudes. -/\nnoncomputable def EncisoChain.hamiltonian {N n : ℕ} [NeZero N] (ξ : Fin N → ℝ)\n    (v : EncisoChain.SpinState N n) : EncisoChain.SpinState N n :=\n  fun w => ∑ i : Fin N,\n    Complex.ofReal (((ξ i - ξ (i + 1)) ^ 2)⁻¹) *\n      (v w - EncisoChain.permute (Equiv.swap i (i + 1)) v w)\n\n/-- Simultaneous symmetrization of a coordinate weight and a spin vector.\nThe weight at `σ` uses coordinates at the sites to which `σ` moves the spins. -/\nnoncomputable def EncisoChain.symmetrize {N n : ℕ}\n    (weight : Equiv.Perm (Fin N) → ℂ) (s : EncisoChain.SpinState N n) :\n    EncisoChain.SpinState N n :=\n  fun w => (N.factorial : ℂ)⁻¹ *\n    ∑ σ : Equiv.Perm (Fin N), weight σ * EncisoChain.permute σ s w\n\n/-- The coefficient of the unordered pair monomial `x_i x_j` in (35),\nfor distinct `i` and `j`. -/\nnoncomputable def EncisoChain.pairCoefficient {N n : ℕ} [NeZero N]\n    (i j : Fin N) (s : EncisoChain.SpinState N n) : EncisoChain.SpinState N n :=\n  EncisoChain.symmetrize\n    (fun σ => if (σ 0 = i ∧ σ 1 = j) ∨ (σ 0 = j ∧ σ 1 = i) then 1 else 0) s\n\n/-- The Σ′ condition of (35) on the cyclic adjacent pair coefficients. -/\ndef EncisoChain.inSigmaPrime {N n : ℕ} [NeZero N]\n    (s : EncisoChain.SpinState N n) : Prop :=\n  let t := ∑ i : Fin N, EncisoChain.pairCoefficient i (i + 1) s\n  ∀ σ : Equiv.Perm (Fin N), EncisoChain.permute σ t = t\n\n/-- The four maps of (42a)–(42d), including the weights of (36)–(37). -/\nnoncomputable def EncisoChain.phi {N n : ℕ} [NeZero N]\n    (ξ : Fin N → ℝ) (k : Fin 4) (s : EncisoChain.SpinState N n) :\n    EncisoChain.SpinState N n :=\n  EncisoChain.symmetrize (fun σ =>\n    let x := ξ (σ 0)\n    let y := ξ (σ 1)\n    Complex.ofReal (match k.val with\n      | 0 => 1\n      | 1 => x\n      | 2 => x ^ 2 + ((N : ℝ) - 1) * x * y\n      | _ => x * y * (x - y) + 2 * x)) s\n\n/-- Enciso–Finkel–González-López–Rodríguez, arXiv:0704.3046v1,\n§3.1, conjecture 3. Every integer-energy eigenvector is in the\ncorresponding image in (42), with the seed restrictions on p. 15. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N n : ℕ) [NeZero N], 2 ≤ N → N ≠ 3 → N ≠ 4 → 0 < n →\n    ∀ (ξ : Fin N → ℝ), EncisoChain.Sites ξ →\n      ∀ (e : ℤ) (v : EncisoChain.SpinState N n), v ≠ 0 →\n        EncisoChain.hamiltonian ξ v = (e : ℂ) • v →\n        ∃ (k : Fin 4) (s : EncisoChain.SpinState N n),\n          e = (k.val : ℤ) ∧\n          EncisoChain.phi ξ k s = v ∧\n          (k = 2 → EncisoChain.inSigmaPrime s ∧\n            EncisoChain.permute (Equiv.swap (0 : Fin N) 1) s = s) ∧\n          (k = 3 → EncisoChain.permute (Equiv.swap (0 : Fin N) 1) s = -s)\n",
+    "state": "preparing",
+    "target_digest": "683ed083c20e9a03705392ad732678827f69ced4f894af014da9c3475e0f2977"
+  },
+  "target_id": "proposition"
+}
